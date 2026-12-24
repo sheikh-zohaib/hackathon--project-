@@ -27,6 +27,7 @@ const form = document.getElementById("reportForm");
 if (form) {
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
+    const trackingId = "PB-" + Math.floor(1000 + Math.random() * 9000);
 
     const name = document.getElementById("name").value;
     const area = document.getElementById("area").value;
@@ -35,6 +36,7 @@ if (form) {
 
     try {
       await addDoc(collection(db, "complaints"), {
+        trackingId: trackingId,
         name: name,
         area: area,
         issue: issue,
@@ -44,7 +46,7 @@ if (form) {
       });
 
       document.getElementById("msg").innerText =
-        "Thank you! Your report has been saved.";
+        "Thank you! Your Tracking ID is " + trackingId;
 
       form.reset();
 
@@ -59,15 +61,18 @@ const list = document.getElementById("list");
 
 if (list) {
   const snapshot = await getDocs(collection(db, "complaints"));
+  const areaCount = {};
 
   snapshot.forEach(function (doc) {
     const c = doc.data();
+    areaCount[c.area] = (areaCount[c.area] || 0) + 1;
 
     list.innerHTML += `
       <div class="card">
         <h3>${c.area}</h3>
         <p>${c.issue}</p>
         <p>${c.detail || ""}</p>
+        <p>Tracking ID: ${c.trackingId || "Old Report"}</p>
         <p>Status: ${c.status}</p>
       </div>
     `;
