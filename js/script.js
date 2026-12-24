@@ -37,6 +37,8 @@ if (form) {
     try {
       await addDoc(collection(db, "complaints"), {
         trackingId: trackingId,
+lat: Number(document.getElementById("lat").value),
+lng: Number(document.getElementById("lng").value),
         name: name,
         area: area,
         issue: issue,
