@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Report an Issue</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <header><div class="logo">💧 Pani Bachao</div>
@@ -21,10 +22,40 @@
 <option>No Water Supply</option>
 </select>
 <textarea id="detail" placeholder="Problem likho"></textarea>
+<p>Map par apni jagah select karo:</p>
+<div id="reportMap" style="height:350px; border-radius:15px;"></div>
+<input type="hidden" id="lat">
+<input type="hidden" id="lng">
+<p id="selectedPlace">Abhi jagah select nahi hui</p>
 <button class="btn red" type="submit">Submit Report</button>
 </form>
 <p id="msg"></p>
 </div></section>
 <script type="module" src="js/script.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const reportMap = L.map("reportMap").setView([24.86, 67.17], 12);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(reportMap);
+
+L.polygon([
+  [24.93, 67.08],
+  [24.95, 67.23],
+  [24.88, 67.27],
+  [24.79, 67.22],
+  [24.78, 67.10]
+], { color: "blue", fillColor: "skyblue", fillOpacity: 0.2 }).addTo(reportMap);
+
+let pin;
+
+reportMap.on("click", function(e) {
+  if (pin) {
+    reportMap.removeLayer(pin);
+  }
+  pin = L.marker(e.latlng).addTo(reportMap);
+  document.getElementById("lat").value = e.latlng.lat;
+  document.getElementById("lng").value = e.latlng.lng;
+  document.getElementById("selectedPlace").innerText = "Jagah select ho gayi hai";
+});
+  </script>
 </body>
 </html>
