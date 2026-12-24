@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report an Issue</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="logo">💧 Pani Bachao</div>
+<nav><a href="index.html">Home</a><a href="complaints.html">Complaints</a></nav></header>
+<section class="cards"><div class="card">
+<h2>Report an Issue</h2>
+<form id="reportForm">
+<input id="name" placeholder="Your Name" required>
+<input id="area" placeholder="Area - Landhi, Korangi" required>
+<select id="issue">
+<option>Water Leakage</option>
+<option>Dirty Water</option>
+<option>Gutter Overflow</option>
+<option>No Water Supply</option>
+</select>
+<textarea id="detail" placeholder="Problem likho"></textarea>
+<button class="btn red" type="submit">Submit Report</button>
+</form>
+<p id="msg"></p>
+</div></section>
+<script src="js/report.js"></script>
+</body>
+</html>
